@@ -18,16 +18,54 @@ Replace this paragraph with your own summary of what your version does.
 ## How The System Works
 
 Explain your design in plain language.
+Real-world platforms like Spotify combine collaborative filtering (learning from
+many users' likes, skips and playlists) with content-based filtering (comparing
+song attributes). My version is content-based only: with one user and a small
+catalog, it scores each song by how closely it matches a single taste profile.
 
-Some prompts to answer:
+-What features does each `Song` use?
+- `genre` and `mood` (categorical): checked for an exact match with the user's favorites
+- `energy` and `valence` (numeric, 0 to 1): scored by closeness to the user's targets
+- `acousticness` (numeric, 0 to 1): rewarded or penalized depending on whether the user likes acoustic music
+- Also stored but not scored: `id`, `title`, `artist`, `tempo_bpm`, `danceability`
+  (tempo and danceability mostly repeat what energy already captures)
 
-- What features does each `Song` use in your system
-  - For example: genre, mood, energy, tempo
-- What information does your `UserProfile` store
-- How does your `Recommender` compute a score for each song
-- How do you choose which songs to recommend
+- What information does `UserProfile` store?
+- `favorite_genre`: the genre they want (for example, "lofi")
+- `favorite_mood`: the mood they want (for example, "chill")
+- `target_energy`: a number from 0 to 1 for how energetic they want songs to be
+- `likes_acoustic`: True or False for whether they prefer acoustic sounds
 
-You can include a simple diagram or bullet list if helpful.
+How does the `Recommender` compute a score for each song?
+
+-Algorithm Recipe: each song's score is the sum of
+- +2.0 for a genre match
+- +1.0 for a mood match
+- up to +2.0 for energy closeness: (1 - |song energy - target|) x 2.0
+- up to +1.0 for valence closeness, calculated the same way
+- up to +0.5 for acousticness (high if the user likes acoustic, low if not)
+
+Features the user did not specify are skipped. Each point awarded is recorded
+as a reason, so every recommendation can be explained.
+
+-How do you choose which songs to recommend?
+- Score every song in the catalog
+- Sort from highest to lowest (title breaks ties so results are repeatable)
+- Return the top k songs (default 5) with their scores and explanations
+
+Data flow: `User prefs + songs.csv -> score every song -> sort high to low -> top k with reasons`
+
+Expected biases
+- Exact-match genre and mood are all-or-nothing: "indie pop" gets no credit for a
+  "pop" fan, and "focused" gets no credit for a "chill" fan, even when the sound
+  is nearly identical.
+- A genre match (+2.0) can lift a poor sound match above a better one in a
+  different genre, so the system may over-prioritize genre.
+- The catalog is tiny (16 songs) and most genres have only one song, so genre
+  matching rarely helps beyond lofi and pop.
+- One profile can't represent someone who likes both intense and chill music.
+- Ties are broken alphabetically by title, which slightly favors songs early in
+  the alphabet.
 
 ---
 
