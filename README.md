@@ -106,15 +106,49 @@ You can add more tests in `tests/test_recommender.py`.
 
 ## Sample Recommendation Output
 
-Paste a sample of your recommender's output here as a text block so a reader can see what it produces:
+Starter profile: `{"genre": "pop", "mood": "happy", "energy": 0.8}`
 
 ```
-# e.g.:
-# User profile: genre=indie, mood=chill, energy=low
-# Recommendations:
-#   1. ...
-#   2. ...
-#   3. ...
+Loaded songs: 16
+================================================================
+MUSIC RECOMMENDER - TOP PICKS
+================================================================
+Profile: genre=pop, mood=happy, energy=0.8
+----------------------------------------------------------------
+1. Sunrise City by Neon Echo
+   Genre: pop | Mood: happy
+   Score: 4.96
+   Reasons:
+     - genre match (+2.0)
+     - mood match (+1.0)
+     - energy closeness: song 0.82 vs target 0.80 (+1.96)
+----------------------------------------------------------------
+2. Gym Hero by Max Pulse
+   Genre: pop | Mood: intense
+   Score: 3.74
+   Reasons:
+     - genre match (+2.0)
+     - energy closeness: song 0.93 vs target 0.80 (+1.74)
+----------------------------------------------------------------
+3. Rooftop Lights by Indigo Parade
+   Genre: indie pop | Mood: happy
+   Score: 2.92
+   Reasons:
+     - mood match (+1.0)
+     - energy closeness: song 0.76 vs target 0.80 (+1.92)
+----------------------------------------------------------------
+4. Concrete Crown by Kid Verse
+   Genre: hip hop | Mood: confident
+   Score: 1.96
+   Reasons:
+     - energy closeness: song 0.78 vs target 0.80 (+1.96)
+----------------------------------------------------------------
+5. Night Drive Loop by Neon Echo
+   Genre: synthwave | Mood: moody
+   Score: 1.90
+   Reasons:
+     - energy closeness: song 0.75 vs target 0.80 (+1.90)
+----------------------------------------------------------------
 ```
 
 **Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->
